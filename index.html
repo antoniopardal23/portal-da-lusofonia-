@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal da Lusofonia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, académico mas acolhedor, para educadores e famílias
+   IDEA um painel de azulejos: cada azulejo é uma palavra, uma voz, uma porta para uma secção
+   PICTURE painel de azulejos cobalto com palavras tiradas dos trabalhos (saudade, agobio, léguas, semba...)
+   COLOUR branco vidrado, azul-cobalto dominante, amarelo-açafrão como acento; à noite, cobalto profundo
+   TYPE DM Serif Display + Figtree
+   LAYOUT cada secção é uma vista própria; título no topo, painel por baixo a toda a largura; no telemóvel, barra de navegação em baixo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1430);--ink:light-dark(#14204a,#e9eefc);--muted:light-dark(#4a5578,#aab5d6);--co:light-dark(#1d47b8,#7fa2ff);--cof:#1d47b8;--co2:light-dark(#e8eeff,#16214a);--co3:light-dark(#c9d6fb,#24336b);--sun:#f2b821;--line:light-dark(#d9e1f7,#26335f);--card:light-dark(#f5f7ff,#121c3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+a{color:var(--co)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+/* barra */
+.bar{position:sticky;top:0;z-index:9;background:var(--cof);color:#fff}
+.bar .in{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-size:22px;color:#fff;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;gap:4px}
+.nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:#ffffff26}
+.nav a.on{background:var(--sun);color:#14204a}
+/* vistas */
+.view{display:none}
+.view.on{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.tile.w{transition:none}}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h3{font-size:24px;line-height:1.15;margin:0 0 6px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:60ch;margin:14px 0 0;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 24px;max-width:65ch}
+/* painel de azulejos */
+.painel{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:28px;background:var(--co3);padding:4px;border-radius:6px}
+.tile{aspect-ratio:1;position:relative;background:light-dark(#fff,#101a3c);overflow:hidden}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile.w{background:var(--cof);color:#fff;display:grid;place-items:center;text-align:center;text-decoration:none;font-family:"DM Serif Display",serif;font-size:clamp(14px,1.9vw,24px);line-height:1.05;padding:4px;transition:transform .2s}
+.tile.w.y{background:var(--sun);color:#14204a}
+.tile.w:hover{transform:scale(1.06);z-index:2}
+.tile.w small{display:block;font:600 13px Figtree,sans-serif;opacity:.85;margin-top:4px}
+.legenda{font-size:15px;color:var(--muted);margin:10px 0 0}
+/* blocos */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.box p{margin:8px 0 0}
+.lista{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.lista li{display:flex;gap:12px;align-items:flex-start}
+.lista li::before{content:"";flex:none;width:14px;height:14px;margin-top:6px;background:var(--cof);transform:rotate(45deg);border:2px solid var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--co2);color:var(--ink);font-size:15px;font-weight:600}
+.porta{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--co2);border-radius:14px;padding:20px;min-height:150px;transition:background .2s}
+.porta:hover{background:var(--co3)}
+.porta b{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;color:var(--co)}
+.porta span{font-size:15px;color:var(--muted)}
+.faixa{background:var(--cof);color:#fff}
+.faixa a{color:#fff}
+.faixa p{max-width:75ch;margin:0}
+/* autoras */
+.perfil{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.perfil .topo{background:var(--cof);color:#fff;padding:22px;display:flex;gap:16px;align-items:center}
+.ini{width:64px;height:64px;flex:none;background:var(--sun);color:#14204a;display:grid;place-items:center;font:28px "DM Serif Display",serif;border-radius:6px}
+.perfil .topo h3{margin:0;color:#fff}
+.perfil .topo p{margin:2px 0 0;font-size:15px;opacity:.9}
+.perfil .corpo{padding:22px}
+.barras{display:grid;gap:8px;margin-top:16px}
+.barras div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.barras i{display:block;height:12px;border-radius:6px;background:var(--co)}
+.barras i.y{background:var(--sun)}
+.nota{font-size:14px;color:var(--muted)}
+blockquote{margin:0;padding:24px 28px;background:var(--co2);border-left:6px solid var(--sun);border-radius:0 14px 14px 0;font:clamp(20px,2.4vw,26px)/1.3 "DM Serif Display",serif}
+/* blog */
+.post{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;align-items:center}
+.post:hover{border-color:var(--co)}
+.post .mini{aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--co3);padding:3px;border-radius:6px}
+.post .mini span{background:var(--cof)}
+.post .mini span:nth-child(2),.post .mini span:nth-child(3){background:var(--sun)}
+.post .tag{font-size:14px;color:var(--co);font-weight:700}
+.post h3{margin:4px 0}
+.post p{margin:0;color:var(--muted);font-size:16px}
+.artigo{max-width:720px;margin:0 auto}
+.artigo h2{margin-bottom:6px}
+.artigo h3{margin:30px 0 6px;color:var(--co)}
+.artigo p{margin:0 0 14px}
+.voltar{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;margin-bottom:12px}
+.ref{font-size:15px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+.refs{font-size:15px;padding-left:18px;overflow-wrap:anywhere}
+.refs li{margin-bottom:8px}
+/* multimédia */
+.ecran{background:var(--cof);border-radius:16px;padding:14px;display:grid;gap:14px}
+.ecran .tv{aspect-ratio:16/9;background:#0b1433;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden;text-decoration:none}
+.ecran .tv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#1d47b8 0 12%,#f2b821 12% 13%,#1d47b8 13% 25%);opacity:.25}
+.play{position:relative;width:84px;height:84px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.play::after{content:"";border-left:26px solid #14204a;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.ecran p{color:#fff;margin:0;font-size:15px}
+/* recursos */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs a{padding:10px 18px;border-radius:999px;border:2px solid var(--co);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--co);color:var(--bg)}
+.sub-v{display:none}
+.sub-v.on{display:block}
+.busca{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.busca input{font:inherit;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 240px;min-height:46px}
+.busca input:focus{border-color:var(--co);outline:none}
+.verbetes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.verb{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.verb header{background:var(--co2);padding:14px 20px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.verb header h3{margin:0;color:var(--co)}
+.verb dl{margin:0;padding:6px 20px 16px}
+.verb dt{font-weight:700;font-size:14px;color:var(--muted);margin-top:12px}
+.verb dd{margin:2px 0 0;font-size:16px}
+.verb dd button{font:inherit;font-size:15px;color:var(--co);background:none;border:1px solid var(--co3);border-radius:999px;padding:4px 12px;margin:2px 4px 2px 0;cursor:pointer;min-height:36px}
+.verb dd button:hover{background:var(--co2)}
+.verb .src{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.vazio{padding:20px;text-align:center;color:var(--muted)}
+/* mapa conceptual */
+.mc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a c b" "d e f";gap:16px;position:relative}
+.mc .no{background:var(--card);border:2px solid var(--co3);border-radius:14px;padding:16px 18px}
+.mc .no h3{font-size:21px;color:var(--co);margin-bottom:8px}
+.mc .no p{margin:0 0 10px;font-size:15px}
+.mc .no p b{display:block;font-size:16px}
+.mc .centro{grid-area:c;background:var(--cof);color:#fff;border-color:var(--cof);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.mc .centro h3{color:#fff;font-size:26px}
+.mc .centro p{font-size:16px}
+.mc .rel{display:block;font-size:14px;font-weight:700;color:var(--co);margin-bottom:8px}
+.mc .rel::before{content:"↔ "}
+.mc .centro .rel{color:var(--sun)}
+/* ficha */
+.ficha{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ficha>div{display:grid;grid-template-columns:13em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.ficha>div:last-child{border-bottom:0}
+.ficha b{background:var(--co2);padding:14px 16px;font-size:15px}
+.ficha>div>div{padding:14px 18px}
+.ficha ul{margin:0;padding-left:18px}
+.ficha p{margin:0}
+/* cornell */
+.cornell{border:2px solid var(--co);border-radius:14px;overflow:hidden}
+.cornell .cab{background:var(--cof);color:#fff;padding:16px 20px}
+.cornell .cab p{margin:0;font-size:15px}
+.cornell .linha{display:grid;grid-template-columns:15em minmax(0,1fr);border-top:1px solid var(--line)}
+.cornell .pista{background:var(--co2);padding:14px 16px;font-weight:700;font-size:15px;color:var(--co)}
+.cornell ul{margin:0;padding:14px 20px 14px 34px}
+.cornell li{margin-bottom:6px;font-size:16px}
+.cornell .resumo{background:var(--sun);color:#14204a;padding:18px 20px;border-top:2px solid var(--co)}
+.cornell .resumo p{margin:6px 0 0}
+/* mapa lusofonia */
+.rota{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.contin{display:grid;gap:12px}
+.cont{border-radius:14px;padding:14px;background:var(--co2)}
+.cont h3{font-size:19px;margin:0 0 10px}
+.paises{display:flex;flex-wrap:wrap;gap:8px}
+.paises button{font:600 15px Figtree,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--co);background:var(--bg);color:var(--co);cursor:pointer;display:flex;gap:8px;align-items:center}
+.paises button.ligado::after{content:"";width:9px;height:9px;background:var(--sun);transform:rotate(45deg)}
+.paises button.on{background:var(--cof);color:#fff;border-color:var(--cof)}
+.ficha-p{position:sticky;top:84px;background:var(--cof);color:#fff;border-radius:16px;padding:24px}
+.ficha-p h3{font-size:32px;margin:0}
+.ficha-p .cap{opacity:.85;font-size:15px;margin:2px 0 14px}
+.ficha-p ul{margin:0;padding-left:18px}
+.ficha-p li{margin-bottom:10px}
+.ficha-p a{color:var(--sun);font-weight:700}
+.lig{display:grid;gap:10px;margin-top:24px}
+.lig div{display:grid;grid-template-columns:max-content 40px max-content minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.lig .fio{height:4px;background:repeating-linear-gradient(90deg,var(--co) 0 6px,transparent 6px 10px)}
+.lig b{color:var(--co);white-space:nowrap}
+.lig span{font-size:15px}
+footer{background:var(--cof);color:#fff}
+footer .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+footer p{margin:0 0 6px;font-size:15px}
+footer a{color:#fff}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.mc{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"c c" "a b" "d f" "e e"}.rota{grid-template-columns:minmax(0,1fr)}.ficha-p{position:static}}
+@media(max-width:760px){.nav{position:fixed;left:0;right:0;bottom:0;background:var(--cof);padding:8px max(3vw,10px) calc(8px + env(safe-area-inset-bottom,0px));overflow-x:auto;justify-content:flex-start;box-shadow:0 -1px 0 #ffffff33}body{padding-bottom:70px}.nav a{font-size:14px;padding:9px 12px}.g2,.g3,.verbetes{grid-template-columns:minmax(0,1fr)}.painel{grid-template-columns:repeat(5,minmax(0,1fr))}.painel .x{display:none}footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g4{grid-template-columns:minmax(0,1fr)}.mc{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "a" "b" "d" "f" "e"}.ficha>div,.cornell .linha{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:64px minmax(0,1fr);gap:14px}.lig div{grid-template-columns:max-content 24px max-content;}.lig span{grid-column:1/-1}.barras div{grid-template-columns:8em minmax(0,1fr)}.porta{min-height:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="az" viewBox="0 0 100 100">
+   <rect width="100" height="100" fill="none"/>
+   <path d="M0 0h22A22 22 0 0 1 0 22Z M100 0v22A22 22 0 0 1 78 0Z M0 100v-22A22 22 0 0 1 22 100Z M100 100h-22A22 22 0 0 1 100 78Z" fill="var(--co)"/>
+   <circle cx="50" cy="50" r="27" fill="none" stroke="var(--co)" stroke-width="5"/>
+   <path d="M50 26 58 42 74 50 58 58 50 74 42 58 26 50 42 42Z" fill="var(--co)"/>
+   <circle cx="50" cy="50" r="6" fill="var(--sun)"/>
+   <path d="M50 0v8M50 92v8M0 50h8M92 50h8" stroke="var(--co)" stroke-width="5"/>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="bar"><div class="in">
+ <a class="brand" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="8" fill="#fff"/><use href="#az"/></svg>Portal da Lusofonia</a>
+ <nav class="nav" aria-label="Secções">
+  <a href="#inicio" data-v="inicio">Início</a>
+  <a href="#autoras" data-v="autoras">Autoras</a>
+  <a href="#blog" data-v="blog">Blog</a>
+  <a href="#multimedia" data-v="multimedia">Multimédia</a>
+  <a href="#recursos" data-v="recursos">Recursos</a>
+  <a href="#mapa" data-v="mapa">Mapa</a>
+ </nav>
+</div></div>
+
+<main>
+<!-- INÍCIO -->
+<section class="view" id="v-inicio">
+ <div class="band"><div class="in">
+  <h1>Portal da Lusofonia: vozes, palavras e culturas em português</h1>
+  <p class="lead">Este portal é um ponto de encontro para quem quer conhecer o português na sua diversidade: as suas variedades, os seus falantes e as culturas que nele se exprimem.</p>
+  <div class="painel" id="painel" aria-label="Painel de azulejos com palavras do português e das línguas das autoras"></div>
+  <p class="legenda">Cada azulejo com palavra vem dos nossos trabalhos. Clique numa para abrir a página onde ela aparece.</p>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="in g2">
+  <div class="box">
+   <h3>Objetivos do site</h3>
+   <ul class="lista" style="margin-top:14px">
+    <li>Dar a conhecer os conceitos de língua, cultura e identidade.</li>
+    <li>Mostrar a diversidade do português no mundo.</li>
+    <li>Dar voz a falantes de diferentes variedades.</li>
+    <li>Disponibilizar recursos para educadores e famílias.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Temas tratados</h3>
+   <div class="chips" style="margin-top:14px">
+    <span class="chip">Identidade linguística</span><span class="chip">Variedades do português</span><span class="chip">Lusofonia</span><span class="chip">Interculturalidade</span>
+   </div>
+   <h3 style="margin-top:22px">Para quem</h3>
+   <p>Estudantes, futuros educadores, professores e famílias que querem falar de língua e diversidade com as crianças.</p>
+  </div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="in">
+  <h2>Como navegar</h2>
+  <div class="g4">
+   <a class="porta" href="#blog"><b>Blog</b><span>Textos e reflexões críticas: a recensão de «Na roça é diferente» e a paráfrase de Santana (2020).</span></a>
+   <a class="porta" href="#multimedia"><b>Multimédia</b><span>Podcast e vídeos, começando pelo episódio de Chico Bento que analisámos.</span></a>
+   <a class="porta" href="#recursos"><b>Recursos</b><span>Glossário, mapa conceptual, ficha de leitura e notas pelo método Cornell.</span></a>
+   <a class="porta" href="#mapa"><b>Mapa da Lusofonia</b><span>A rota das interligações culturais entre os países de língua portuguesa.</span></a>
+  </div>
+ </div></div>
+
+ <div class="band faixa"><div class="in">
+  <p><b>Contexto académico.</b> Projeto desenvolvido na unidade curricular Língua Portuguesa, Cultura e Identidade, Licenciatura em Educação Básica, Instituto Politécnico da Lusofonia (IPLUSO), ano letivo 2026/2027. Docente: Patrícia Carvalho Lobo.</p>
+ </div></div>
+</section>
+
+<!-- AUTORAS -->
+<section class="view" id="v-autoras">
+ <div class="band"><div class="in">
+  <h2>As autoras e os seus perfis linguísticos</h2>
+  <blockquote style="margin:18px 0 30px">«Somos estudantes do curso de Educação Básica, futuras educadoras de infância, com percursos linguísticos e repertórios muito ricos e diversificados.»</blockquote>
+  <div class="g2">
+   <article class="perfil">
+    <div class="topo"><div class="ini">AE</div><div><h3>Alejandra Echaniz</h3><p>Licenciatura em Educação Básica · a22608173</p></div></div>
+    <div class="corpo">
+     <p>Cresci em Portugal entre o português europeu, a variedade brasileira da família materna e o espanhol paterno, integrando depois o inglês pela formação académica. Considero-me trilíngue e alterno naturalmente entre estas línguas, recorrendo a termos como «saudade», «agobio» ou «cringe» conforme o que pretendo expressar. Esta diversidade linguística reflete a minha identidade multicultural e a forma espontânea como comunico.</p>
+     <div class="chips" style="margin-top:14px"><span class="chip">saudade</span><span class="chip">agobio</span><span class="chip">cringe</span></div>
+     <div class="barras" aria-label="Repertório linguístico">
+      <div><span>Português europeu</span><i style="width:100%"></i></div>
+      <div><span>Português do Brasil</span><i class="y" style="width:100%"></i></div>
+      <div><span>Espanhol</span><i style="width:100%"></i></div>
+      <div><span>Inglês</span><i class="y" style="width:100%"></i></div>
+     </div>
+    </div>
+   </article>
+   <article class="perfil">
+    <div class="topo"><div class="ini">MR</div><div><h3>Maria Inês Romão</h3><p>Licenciatura em Educação Básica · a22506140</p></div></div>
+    <div class="corpo">
+     <p>No meu repertório linguístico coexistem o português de Portugal, o espanhol, que ouvia nas visitas aos meus avós, e o português do Brasil, absorvido desde cedo através das novelas da Globo. O contacto precoce com o inglês nos filmes de televisão e com o francês da família paterna moldou a minha abertura à interculturalidade. Entendo hoje que a diversidade de variedades e línguas enriquece a nossa identidade e prepara-nos para abraçar a lusofonia como futuras educadoras.</p>
+     <div class="barras" aria-label="Repertório linguístico">
+      <div><span>Português europeu</span><i style="width:100%"></i></div>
+      <div><span>Espanhol</span><i class="y" style="width:100%"></i></div>
+      <div><span>Português do Brasil</span><i style="width:100%"></i></div>
+      <div><span>Inglês</span><i class="y" style="width:100%"></i></div>
+      <div><span>Francês</span><i style="width:100%"></i></div>
+     </div>
+    </div>
+   </article>
+  </div>
+  <p class="nota" style="margin-top:14px">As barras mostram as línguas e variedades de cada repertório, pela ordem em que cada autora as apresenta, sem medir o grau de domínio. A visão de identidade fluida (Hall; Batista et al., 2024) inspirou estes perfis.</p>
+ </div></div>
+</section>
+
+<!-- BLOG -->
+<section class="view" id="v-blog">
+ <div class="band"><div class="in">
+  <h2>Blog</h2>
+  <p class="sub">Textos e reflexões críticas escritos ao longo da unidade curricular.</p>
+  <div style="display:grid;gap:16px">
+   <a class="post" href="#recensao"><div class="mini"><span></span><span></span><span></span><span></span></div><div><span class="tag">Recensão crítica</span><h3>Entre a cidade e o campo: língua, cultura e identidade em «Na roça é diferente»</h3><p>O que a visita de Zeca ao primo Chico Bento nos ensina sobre variação linguística, estereótipos e aprender com a diferença.</p></div></a>
+   <a class="post" href="#parafrase"><div class="mini"><span></span><span></span><span></span><span></span></div><div><span class="tag">Paráfrase</span><h3>Noções de identidade: Hall, Hobsbawm e a língua portuguesa como espaço simbólico</h3><p>Paráfrase do ponto 2 do artigo de Santana (2020) sobre o documentário «Língua: vidas em português».</p></div></a>
+  </div>
+ </div></div>
+</section>
+
+<section class="view" id="v-recensao">
+ <div class="band"><article class="artigo">
+  <a class="voltar" href="#blog">← Voltar ao blog</a>
+  <p class="tag" style="color:var(--co);font-weight:700;margin:0">Recensão crítica · Alejandra Echaniz e Maria Inês Romão</p>
+  <h2>Entre a cidade e o campo: língua, cultura e identidade em «Na roça é diferente»</h2>
+  <p class="ref">Turma da Mônica. (2013, 30 de julho). <i>Chico Bento em: Na roça é diferente</i> [Vídeo]. YouTube. <a href="https://www.youtube.com/watch?v=Bfx_E3zvnjc">https://www.youtube.com/watch?v=Bfx_E3zvnjc</a></p>
+  <h3>Introdução</h3>
+  <p>O episódio de animação brasileiro <i>Na roça é diferente</i>, da Turma da Mônica, integra o universo criado por Mauricio de Sousa. A visita de Zeca, habituado à vida urbana, ao primo Chico Bento, que vive no campo, evidencia diferenças culturais, sociais e linguísticas entre os dois meios. A escolha desta obra justifica-se pela forma acessível como aborda a diversidade de costumes, permitindo refletir sobre a construção da identidade, a representação do outro e a possibilidade de aprender com realidades distintas da nossa.</p>
+  <h3>Síntese</h3>
+  <p>O episódio acompanha a visita de Zeca ao primo Chico Bento, que lhe apresenta o quotidiano rural, marcado pelo contacto com a natureza, os animais e os costumes do campo. Habituado à cidade, Zeca manifesta surpresa perante situações que desconhece, como os meios de transporte, a obtenção dos alimentos e a ausência de determinados equipamentos domésticos. A sua impaciência contrasta com a tranquilidade de Chico, que procura mostrar-lhe, com naturalidade e paciência, como funciona a vida no campo. Estas diferenças originam situações de estranheza e humor, revelando como os hábitos e as experiências de cada personagem influenciam a maneira de compreender o mundo.</p>
+  <h3>Apreciação crítica</h3>
+  <p>Um dos principais méritos da obra reside na representação visual das diferenças socioculturais. A pilha de malas e a agitação de Zeca contrastam com a simplicidade do vestuário e a serenidade de Chico Bento. Esta oposição prolonga-se na impaciência de Zeca perante a lentidão do burro e na sua surpresa ao encontrar uma cozinha sem eletrodomésticos. À luz de Silva (2000), a identidade e a diferença são construídas socialmente, pelo que aquilo que parece estranho a Zeca corresponde ao quotidiano habitual de Chico. Estas situações convidam o espectador a reconhecer que as suas referências culturais não são universais.</p>
+  <p>A diversidade linguística constitui outro aspeto relevante. Enquanto Zeca utiliza expressões como «Valeu» e «Cara», Chico emprega vocabulário associado ao meio rural, como «léguas». As diferenças de pronúncia, entoação e léxico evidenciam a variedade de formas de expressão do português brasileiro. Importa salientar que estas diferenças surgem naturalmente nos diálogos, sem que as personagens desvalorizem explicitamente a maneira de falar uma da outra. Assim, a obra permite refletir sobre o preconceito linguístico, mostrando que a diversidade de usos da língua não deve ser confundida com incorreção ou inferioridade cultural.</p>
+  <p>Outro ponto forte é a relação de Chico com a natureza. A paciência e o cuidado que demonstra nas interações com os animais contrastam com a atitude inicialmente apressada de Zeca. Esta aprendizagem ganha significado no desfecho, quando Zeca reproduz perante uma televisão avariada o gesto carinhoso que observara no primo. A cena, marcada pelo humor, simboliza a influência que o contacto com outros costumes pode exercer sobre as nossas atitudes.</p>
+  <p>Uma limitação possível reside na simplificação das características atribuídas às personagens: Chico representa sobretudo a serenidade e a proximidade com a natureza, enquanto Zeca surge associado à pressa e à tecnologia. Segundo Hall (1997), a estereotipagem reduz identidades complexas a características limitadas. Embora este contraste possa favorecer generalizações, a narrativa não estabelece claramente a superioridade de um modo de vida sobre o outro. Pelo contrário, a evolução de Zeca reforça a possibilidade de aprendizagem através da diferença.</p>
+  <h3>Conclusão</h3>
+  <p><i>Na roça é diferente</i> destaca-se pela clareza com que apresenta diferenças culturais, sociais e linguísticas através de uma narrativa breve e acessível. A sua principal mensagem reside na possibilidade de aprender com os costumes dos outros, mesmo quando diferem dos nossos. O cuidado com a natureza surge como um valor complementar. Recomenda-se especialmente ao público infantil e em contextos educativos, pois permite promover a reflexão sobre identidade, diversidade linguística, estereótipos e respeito por diferentes modos de vida.</p>
+  <h3>Referências bibliográficas</h3>
+  <ul class="refs">
+   <li>Cabral, I. C. G. de M. (2014). <i>Cinema e educação: Uma experiência do desenho animado “Chico Bento: Na roça é diferente” para a compreensão do espaço rural e urbano na disciplina de Geografia</i> [Trabalho de conclusão de curso, Universidade Estadual da Paraíba]. <a href="https://dspace.bc.uepb.edu.br/jspui/bitstream/123456789/7883/1/PDF%20-%20Isabel%20Cristina%20Gomes%20de%20Morais%20Cabral.pdf">dspace.bc.uepb.edu.br</a></li>
+   <li>Cury, B., Lopes, L., &amp; Velten, R. (2019, 18 de janeiro). Mauricio de Sousa: Pai dos quadrinhos brasileiros relembra trajetória em entrevista exclusiva. <i>Revista Esquinas</i>. <a href="https://revistaesquinas.casperlibero.edu.br/arte-e-cultura/literatura/o-pai-dos-quadrinhos-brasileiros/">revistaesquinas.casperlibero.edu.br</a></li>
+   <li>Hall, S. (1997). The spectacle of the ‘Other’. In S. Hall (Ed.), <i>Representation: Cultural representations and signifying practices</i> (pp. 223–290). SAGE Publications.</li>
+   <li>Instituto Mauricio de Sousa. (s.d.). <i>Mauricio de Sousa</i>. <a href="https://www.institutomauriciodesousa.org.br/mauricio90/publication-web-resources/html/publication.html">institutomauriciodesousa.org.br</a></li>
+   <li>Novaes, T. (2025, 9 de janeiro). Chico Bento nos cinemas: Tudo sobre o filme e o protagonista Isaac Amendoim. <i>Veja São Paulo</i>. <a href="https://vejasp.abril.com.br/cultura-lazer/chico-bento-goiabeira-maraviosa-bastidores-isaac-amendoim/">vejasp.abril.com.br</a></li>
+   <li>Rede Globo. (2012, 19 de setembro). <i>Turma da Mônica: Primo de Chico Bento causa muita confusão na roça</i>. <a href="https://redeglobo.globo.com/turma-da-monica/noticia/2012/09/turma-da-monica-primo-de-chico-bento-causa-muita-confusao-na-roca.html">redeglobo.globo.com</a></li>
+   <li>Silva, T. T. da. (2000). A produção social da identidade e da diferença. In T. T. da Silva (Org.), <i>Identidade e diferença: A perspectiva dos estudos culturais</i> (pp. 73–102). Vozes.</li>
+   <li>TheTVDB. (s.d.). <i>Na roça é diferente</i> [Ficha de episódio da série Turma da Mônica]. <a href="https://thetvdb.com/series/monicas-gang/episodes/8910126">thetvdb.com</a></li>
+  </ul>
+ </article></div>
+</section>
+
+<section class="view" id="v-parafrase">
+ <div class="band"><article class="artigo">
+  <a class="voltar" href="#blog">← Voltar ao blog</a>
+  <p class="tag" style="color:var(--co);font-weight:700;margin:0">Paráfrase · Alejandra Echaniz e Maria Inês Romão</p>
+  <h2>Noções de identidade</h2>
+  <p class="ref">Santana, J. D. de. (2020). Língua, cultura e identidade: a língua portuguesa como espaço simbólico de identificação no documentário: Língua - vidas em português. <i>Linha d'Água, 25</i>(1), 47–66. <a href="https://doi.org/10.11606/issn.2236-4242.v25i1p47-66">https://doi.org/10.11606/issn.2236-4242.v25i1p47-66</a></p>
+  <div class="g3" style="margin:24px 0">
+   <div class="box"><b>Sujeito do Iluminismo</b><p style="font-size:15px">Centrado, racional, com um núcleo interior imutável.</p></div>
+   <div class="box"><b>Sujeito sociológico</b><p style="font-size:15px">Formado na relação com os outros e com a cultura.</p></div>
+   <div class="box"><b>Sujeito pós-moderno</b><p style="font-size:15px">Sem identidade fixa: histórica, móvel, múltipla.</p></div>
+  </div>
+  <h3>2. Noções de identidade</h3>
+  <p>Segundo Santana (2020), a identidade é um tema amplamente debatido na teoria social e de grande interesse para a sociolinguística. Como a linguagem possui um carácter social, serve como um veículo essencial para que grupos sociais e linguísticos mantenham e reforcem as suas identidades. Como o conceito de identidade é bastante complexo e a discussão já foi iniciada, adotam-se três visões diferentes propostas por Hall (2003, citado por Santana, 2020) para fins didáticos.</p>
+  <p>De acordo com Hall (2003), a visão iluminista de sujeito fundamentava-se na ideia de um indivíduo plenamente centrado, racional e consciente. Nessa perspetiva, o ser humano possuía um núcleo interno imutável que se desenvolvia desde o nascimento, mas mantinha a sua essência ao longo de toda a vida, sendo esse núcleo essencial o alicerce da sua identidade.</p>
+  <p>Para o autor, o sujeito sociológico expressa a complexidade moderna ao demonstrar que a identidade não é autónoma, mas fruto da inter-relação social. É por meio do contacto com os outros que o indivíduo interioriza os símbolos, valores e sentidos da cultura em que vive. Esse argumento reforça a dimensão social da linguagem e mostra que o conceito de imagem envolve a perceção recíproca entre os sujeitos de um grupo, fundamental para a construção e autoafirmação coletiva da identidade.</p>
+  <p>Por último, a conceção de sujeito pós-moderno caracteriza-se como alguém desprovido de uma identidade fixa, essencial ou imutável. Nesse cenário, a identidade passa a ser fluida e dinâmica, sendo constantemente moldada e reconfigurada em resposta às representações e interpelações dos sistemas culturais vigentes. De acordo com Hall (2003), a identidade possui carácter histórico, e não biológico; assim, o indivíduo assume múltiplas identidades ao longo do tempo, sem que estas girem em torno de um eu unificado ou permanente.</p>
+  <p>É nessa dinâmica de estabilidade e instabilidade da identidade, sobretudo na sua dimensão linguística, que Santana (2020) busca compreender de que maneira a língua atua no processo de construção identitária, dado o seu carácter intrinsecamente social. Assim, entende-se que o contexto pós-moderno possibilita não apenas a transformação da identidade, mas também a sua autoafirmação por meio de recursos linguísticos, reconhecendo a linguagem como elemento decisivo nessa constituição.</p>
+  <h3>2.1 Identidade nacional e identidade cultural</h3>
+  <p>Embora a língua portuguesa esteja presente em diferentes contextos geográficos e culturas como um bem imaterial de valor simbólico e identitário, a sua presença global não elimina as particularidades históricas de cada nação. A língua atua, na verdade, como um elemento que imprime marcas culturais próprias na identidade dos seus falantes.</p>
+  <p>Assim, torna-se pertinente e oportuno diferenciar Identidade Nacional de Identidade Cultural para dar continuidade à reflexão desenvolvida no artigo.</p>
+  <p>De acordo com Hobsbawm (1998, citado por Santana, 2020), a noção de nação e o sentimento nacionalista passaram a ser acionados na Europa no decorrer do século XVIII com o intuito de caracterizar a identidade dos povos. Segundo o historiador, a definição categórica de um povo enquanto nação dependia do cumprimento de três critérios fundamentais, desde que houvesse uma escala populacional e territorial suficiente para tal enquadramento.</p>
+  <p>O primeiro elemento dizia respeito ao vínculo histórico com um Estado constituído ou com uma estrutura estatal recente e duradoura. O segundo referia-se à presença de uma elite cultural consolidada, detentora de um idioma escrito de uso administrativo e literário. O terceiro e último critério baseava-se na capacidade comprovada de expansão e conquista militar.</p>
+  <p>Considera-se que as nações lusófonas abordadas por Santana (2020), mencionadas no estudo por contextualizarem os depoimentos do documentário, preenchem, em alguma medida, os requisitos apresentados para a sua constituição enquanto Estados-nação.</p>
+  <p>Dessa forma, pode-se reconhecer que esses países possuem uma identidade nacional, debate cujo mérito não cabe aprofundar aqui, sobretudo por se tratar de nações que conquistaram a independência num período relativamente recente comparado a outros Estados. Cabe ressaltar que muitas dessas sociedades, marcadas pela tradição oral, tiveram as suas culturas e crenças reprimidas pelos colonizadores. Contudo, quanto à identidade cultural, há ainda muito a problematizar, dado que diversas metrópoles continuam a exercer forte influência cultural sobre as suas ex-colónias.</p>
+  <p>De acordo com Hobsbawm (1998), o conceito de identidade cultural aplica-se a grupos que, sem o suporte de um Estado-Nação, reivindicam o pertencimento a uma cultura compartilhada. O autor ressalta que essas manifestações desconsideram a delimitação geográfica e tendem ao transnacionalismo, articulando-se em torno de elementos como raça, etnia, género ou religião. Contudo, essa dinâmica exige a consolidação e a difusão de um património comum, o que implica reinterpretar a história, contestar a cultura hegemónica que os marginalizou, resgatar ancestrais, fundar uma linhagem, eleger símbolos e, eventualmente, estruturar uma língua ou linguagem própria.</p>
+  <p>Embora os fatores históricos e socioculturais sejam determinantes para a linguagem e mereçam discussão posterior, este trabalho não busca uma reconstrução histórica detalhada. O objetivo centra-se na articulação de conceitos teóricos indispensáveis para contextualizar e fundamentar a reflexão apresentada.</p>
+  <p>O foco deste estudo consiste em investigar até que ponto a língua portuguesa, a «última flor do Lácio» (Neves, 2005, citado por Santana, 2020), difundida em amplos territórios e falada por populações diversas, é assumida por essas comunidades como um espaço simbólico de identidade e autoafirmação cultural.</p>
+ </article></div>
+</section>
+
+<!-- MULTIMÉDIA -->
+<section class="view" id="v-multimedia">
+ <div class="band"><div class="in">
+  <h2>Multimédia</h2>
+  <p class="sub">Vídeos e podcast sobre as vozes do português. Começamos pelo episódio que analisámos na recensão crítica.</p>
+  <div class="g2" style="align-items:start">
+   <div class="ecran">
+    <a class="tv" href="https://www.youtube.com/watch?v=Bfx_E3zvnjc" aria-label="Ver o episódio no YouTube"><span class="play"></span></a>
+    <p>Turma da Mônica (2013). <i>Chico Bento em: Na roça é diferente</i>. Abre no YouTube.</p>
+   </div>
+   <div>
+    <h3>Para ver com as crianças</h3>
+    <p>Zeca, da cidade, visita o primo Chico Bento, que vive na roça. Pelo caminho surgem duas maneiras de falar o português do Brasil.</p>
+    <div class="g2" style="gap:12px;margin:16px 0">
+     <div class="box"><b>Zeca, a cidade</b><div class="chips" style="margin-top:10px"><span class="chip">Valeu</span><span class="chip">Cara</span></div></div>
+     <div class="box"><b>Chico, o campo</b><div class="chips" style="margin-top:10px"><span class="chip">léguas</span></div></div>
+    </div>
+    <h3 style="font-size:20px">Perguntas para conversar depois</h3>
+    <ul class="lista" style="margin-top:10px">
+     <li>Que palavras do Chico ou do Zeca não conhecias?</li>
+     <li>Alguma personagem diz que a outra fala mal? Porque achas que não?</li>
+     <li>O que aprendeu o Zeca com o primo no final?</li>
+    </ul>
+    <p><a href="#recensao">Ler a recensão completa →</a></p>
+   </div>
+  </div>
+  <div class="box" style="margin-top:28px"><h3>Podcast e vídeos do grupo</h3><p>Os episódios do nosso podcast e os vídeos gravados com falantes de diferentes variedades vão ser publicados nesta página.</p></div>
+ </div></div>
+</section>
+
+<!-- RECURSOS -->
+<section class="view" id="v-recursos">
+ <div class="band"><div class="in">
+  <h2>Recursos</h2>
+  <p class="sub">Materiais de estudo produzidos pelo grupo, prontos a usar por educadores e famílias.</p>
+  <div class="tabs" role="tablist">
+   <a href="#glossario" data-s="glossario">Glossário</a>
+   <a href="#mapa-conceptual" data-s="mapa-conceptual">Mapa conceptual</a>
+   <a href="#ficha-leitura" data-s="ficha-leitura">Ficha de leitura</a>
+   <a href="#cornell" data-s="cornell">Notas Cornell</a>
+  </div>
+
+  <div class="sub-v" id="s-glossario">
+   <h3 style="font-size:30px">Glossário da Lusofonia</h3>
+   <div class="busca"><label for="q" class="nota">Procurar termo</label><input id="q" type="search" placeholder="Ex.: identidade, cultura, CPLP"></div>
+   <div class="verbetes" id="verbetes"></div>
+  </div>
+
+  <div class="sub-v" id="s-mapa-conceptual">
+   <h3 style="font-size:30px">Linguagem, cognição e cultura: a hipótese Sapir-Whorf</h3>
+   <p class="sub">Mapa conceptual do artigo de Rebecca Demicheli Sampaio (2018).</p>
+   <div class="mc">
+    <div class="no centro"><span class="rel">ideia central</span><h3>Relatividade linguística</h3><p>Língua, cognição e cultura influenciam-se mutuamente. A língua influencia, mas não determina, o pensamento.</p></div>
+    <div class="no" style="grid-area:a"><span class="rel">fundamenta</span><h3>Fundamentos</h3>
+     <p><b>Lévi-Strauss</b>O significado das palavras depende também dos costumes, mitos e práticas culturais.</p>
+     <p><b>Edward Sapir</b>As línguas são sistemas completos; cada língua permite expressar ideias e é uma via de acesso à cultura.</p>
+     <p><b>Benjamin Lee Whorf</b>As categorias gramaticais orientam a maneira de observar e compreender o mundo; estudou a língua hopi.</p></div>
+    <div class="no" style="grid-area:b"><span class="rel">distingue</span><h3>Duas versões</h3>
+     <p><b>Versão fraca · Sapir</b>A língua influencia o pensamento sem o determinar por completo; associada ao relativismo linguístico.</p>
+     <p><b>Versão forte · Whorf</b>A língua determinaria as categorias do pensamento; associada ao determinismo linguístico.</p>
+     <p><b>Posição de Sampaio</b>Defende a versão fraca: língua e pensamento relacionam-se, mas a língua não determina tudo o que pensamos.</p></div>
+    <div class="no" style="grid-area:d"><span class="rel">questiona</span><h3>Críticas à hipótese</h3>
+     <p><b>Gipper contesta Whorf</b>Considera a análise dos hopis incompleta e com erros: o hopi exprime referências ao tempo, ao contrário do que Whorf alegou.</p>
+     <p><b>Cunha questiona a formulação</b>Não existe uma versão canónica; Sapir e Whorf não a formularam em conjunto nem a testaram empiricamente.</p>
+     <p><b>Conclusão</b>Estas objeções enfraquecem as interpretações deterministas.</p></div>
+    <div class="no" style="grid-area:e"><span class="rel">críticas e exemplos alimentam</span><h3>Revisões contemporâneas</h3>
+     <p><b>Wolff e Holmes (2011)</b>Distinguem sete hipóteses sobre as relações entre língua e pensamento.</p>
+     <p><b>Avanços científicos</b>A investigação sobre cognição e cérebro renova o debate sobre língua e pensamento.</p></div>
+    <div class="no" style="grid-area:f"><span class="rel">ilustra</span><h3>Exemplos de relatividade</h3>
+     <p><b>Choi e Bowerman · inglês e coreano</b>As crianças agruparam ações de modos diferentes, segundo as categorias da sua língua.</p>
+     <p><b>Robl · cores e parentesco</b>Línguas distintas organizam a experiência com categorias lexicais diferentes.</p>
+     <p><b>Boas; Rocha e Rocha · neve</b>Contar as palavras para neve depende do critério usado.</p></div>
+   </div>
+   <p class="ref" style="margin-top:18px">Sampaio, R. D. (2018). Linguagem, cognição e cultura: A hipótese Sapir-Whorf. <i>Cadernos do IL</i>, (56), 229–240.</p>
+  </div>
+
+  <div class="sub-v" id="s-ficha-leitura">
+   <h3 style="font-size:30px">Ficha de leitura: a construção da identidade cultural por meio da linguagem</h3>
+   <p class="sub">Batista et al. (2024)</p>
+   <blockquote style="margin-bottom:22px">«A linguagem é mais do que palavras; é um espelho que reflete nossa história, nossa herança e nossa identidade» <span style="font:15px Figtree,sans-serif;display:block;margin-top:8px">(Batista et al., 2024, p. 14)</span></blockquote>
+   <div class="ficha" id="ficha"></div>
+  </div>
+
+  <div class="sub-v" id="s-cornell">
+   <h3 style="font-size:30px">Língua, cultura e identidade: conceitos intrínsecos e interdependentes</h3>
+   <p class="sub">Notas pelo método Cornell, por Maria Inês Romão.</p>
+   <div class="cornell">
+    <div class="cab"><p>Coelho, L. P., &amp; Mesquita, D. P. C. de. (2013). Língua, cultura e identidade: Conceitos intrínsecos e interdependentes. <i>EntreLetras, 4</i>(1), 24–34.</p></div>
+    <div id="cornell"></div>
+    <div class="resumo"><b>Resumo</b><p>O artigo analisa a interdependência entre língua, cultura e identidade. Ao comunicar e interagir socialmente por meio da língua, o ser humano expressa e reproduz a sua cultura, enquanto consolida o seu processo identitário. São três conceitos indissociáveis: a cultura não subsiste sem a língua e a identidade do sujeito constrói-se na interseção de ambas.</p></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- MAPA -->
+<section class="view" id="v-mapa">
+ <div class="band"><div class="in">
+  <h2>Mapa da Lusofonia</h2>
+  <p class="sub">Os nove Estados-membros da CPLP, em quatro continentes. Escolha um país para ver o que os nossos trabalhos dizem sobre ele; os marcados a amarelo têm ligações na rota.</p>
+  <div class="rota">
+   <div class="contin" id="contin"></div>
+   <aside class="ficha-p" id="painel-p" aria-live="polite"></aside>
+  </div>
+  <h3 style="margin-top:34px">Rota das interligações culturais</h3>
+  <div class="lig" id="lig"></div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="in">
+ <div>
+  <p class="brand" style="font-size:24px;margin-bottom:8px">Portal da Lusofonia</p>
+  <p>Vozes, palavras e culturas em português.</p>
+  <p>Alejandra Echaniz (a22608173) e Maria Inês Romão (a22506140) · Licenciatura em Educação Básica, IPLUSO · 2026/2027</p>
+ </div>
+ <div>
+  <p><a href="#blog">Blog</a> · <a href="#multimedia">Multimédia</a></p>
+  <p><a href="#recursos">Recursos</a> · <a href="#mapa">Mapa da Lusofonia</a></p>
+  <p>UC Língua Portuguesa, Cultura e Identidade · Docente: Patrícia Carvalho Lobo</p>
+ </div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* painel de azulejos */
+const palavras={2:['saudade','autoras'],5:['léguas','recensao'],8:['agobio','autoras'],11:['semba','mapa'],14:['identidade','glossario'],17:['valeu','multimedia'],21:['fado','mapa'],24:['cringe','autoras'],27:['lusofonia','glossario']};
+const amarelos=[5,14,24];
+let h='';
+for(let i=0;i<30;i++){const col=i%10;const x=col>=5?' x':'';const p=palavras[i];
+ if(p){h+=`<a class="tile w${amarelos.includes(i)?' y':''}${x}" href="#${p[1]}">${p[0]}</a>`}
+ else{h+=`<div class="tile${x}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#az"/></svg></div>`}}
+$('#painel').innerHTML=h;
+
+/* glossário */
+const G=[
+ {t:'Cultura',d:'Padrão partilhado de crenças, valores e práticas que molda o modo de vida de uma comunidade. É uma construção coletiva, transmitida principalmente pela língua, que evolui e se transforma ao longo do tempo.',e:'A celebração do Carnaval no Brasil e o cantar o Fado em Portugal são manifestações de práticas e tradições culturais distintas.',n:'Identidade, que diz respeito ao sentimento de pertença ou construção do indivíduo a partir dessas referências culturais.',v:['Identidade','Lusofonia'],f:'Eagleton, T. (2000). The idea of culture. Blackwell Publishing.'},
+ {t:'Identidade',d:'Construção social e cultural que molda como cada pessoa se vê e é vista pelos outros. Não é um traço fixo ou definitivo, mas um processo em constante mudança e transformação ao longo da vida.',e:'Um cidadão nascido em Angola que vive em Portugal desenvolve uma identidade fluida, moldada pelas experiências e valores de ambos os contextos sociais.',n:'Identificação, que é o ato pontual ou formal de associar alguém a um determinado grupo ou documento.',v:['Cultura','Lusofonia'],f:'Hall, S. (2006). A identidade cultural na pós-modernidade (T. T. da Silva & G. L. Louro, Trads.; 11.ª ed.). DP&A.'},
+ {t:'Interculturalismo',d:'Relação de troca e diálogo contínuo entre culturas distintas, assente no respeito mútuo. Vai além de apenas viverem no mesmo espaço, promovendo a cooperação e a construção de experiências partilhadas.',e:'Um projeto musical que junta ritmos do semba angolano e do cante alentejano, criando composições de forma colaborativa.',n:'Multiculturalismo, que apenas descreve a presença simultânea de várias culturas num mesmo espaço, sem implicar necessariamente diálogo ou interação entre elas.',v:['Multiculturalismo','Lusofonia'],f:'UNESCO. (2005). Convenção sobre a proteção e a promoção da diversidade das expressões culturais. UNESCO.'},
+ {t:'Língua',d:'Sistema partilhado de signos e regras que permite a comunicação numa comunidade. Funciona como um património coletivo que já existe antes de cada falante e que se transforma continuamente através da interação social.',e:'A língua portuguesa, com o seu sistema gramatical e léxico comum utilizado por milhões de falantes em vários continentes.',n:'Linguagem, que é a capacidade biológica e universal do ser humano para comunicar.',v:['Linguagem','Lusofonia'],f:'Saussure, F. de. (2006). Curso de linguística geral (A. Chelini, J. P. Paes, & I. Blikstein, Trads.; 27.ª ed.). Cultrix. (Obra original publicada em 1916).'},
+ {t:'Linguagem',d:'Capacidade humana universal e biológica para comunicar e representar a realidade. Manifesta-se através de múltiplos meios, como palavras, gestos, sons ou imagens.',e:'O uso da Língua Gestual Portuguesa (LGP) ou a interpretação de sinais de trânsito em Maputo como formas de comunicação não verbal.',n:'Língua, que é um sistema codificado e verbal específico adotado por uma comunidade linguística.',v:['Língua'],f:'Saussure, F. de. (2006). Curso de linguística geral (A. Chelini, J. P. Paes, & I. Blikstein, Trads.; 27.ª ed.). Cultrix. (Obra original publicada em 1916).'},
+ {t:'Lusofonia',d:'Comunidade de falantes e países que partilham a língua portuguesa como idioma oficial ou dominante. Forma um espaço diversificado, mas unido por laços históricos e linguísticos comuns.',e:'A cooperação cultural, literária e científica entre países como Cabo Verde, Brasil, Portugal e Timor-Leste no âmbito da CPLP.',n:'Portugalidade, que se refere exclusivamente aos traços culturais ou à identidade associados à nação portuguesa.',v:['Cultura','Interculturalismo','Língua'],f:'Priberam Informática. (2026). Lusofonia. In Dicionário Priberam da Língua Portuguesa. https://dicionario.priberam.org/lusofonia'},
+ {t:'Multiculturalismo',d:'Coexistência de várias culturas no mesmo espaço ou sociedade. Inclui a diversidade de origens, línguas, religiões e contextos socioeconómicos, sem exigir necessariamente diálogo ou integração entre elas.',e:'A cidade de Luanda ou a área metropolitana de Lisboa, onde convivem populações com diferentes origens regionais, religiões e tradições culturais.',n:'Interculturalismo, que exige a troca ativa, a integração e o diálogo recíproco entre as culturas presentes.',v:['Interculturalismo','Cultura'],f:'Hall, S. (2006). A identidade cultural na pós-modernidade (T. T. da Silva & G. L. Louro, Trads.; 11.ª ed.). DP&A.'}
+];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const drawG=()=>{const q=norm($('#q').value.trim());
+ const L=G.filter(g=>!q||norm(g.t+' '+g.d+' '+g.e+' '+g.n).includes(q));
+ $('#verbetes').innerHTML=L.length?L.map(g=>`<article class="verb" id="t-${norm(g.t)}"><header><h3>${esc(g.t)}</h3></header><dl>
+ <dt>Definição</dt><dd>${esc(g.d)}</dd><dt>Exemplo</dt><dd>${esc(g.e)}</dd><dt>Não confundir com</dt><dd>${esc(g.n)}</dd>
+ <dt>Ver também</dt><dd>${g.v.map(v=>`<button type="button" data-ver="${esc(v)}">${esc(v)}</button>`).join('')}</dd>
+ <dt>Fonte</dt><dd class="src">${esc(g.f)}</dd></dl></article>`).join(''):'<p class="vazio">Nenhum termo encontrado. Experimente «cultura» ou «língua».</p>';};
+$('#q').addEventListener('input',drawG);
+$('#verbetes').addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(!b)return;$('#q').value=b.dataset.ver;drawG();$('#q').focus();});
+drawG();
+
+/* ficha de leitura */
+const F=[
+ ['Referência','Batista, M. T. O., Rocha, D. L., Rocha, I. L., & Mendes, E. S. (2024). A construção da identidade cultural por meio da linguagem. Discursividades, 15(2), e-1522415.'],
+ ['Autores','Maria Thaís de Oliveira Batista (doutoranda em Educação pela UFPE), Davi Lima Rocha, Iasmin Lima Rocha e Evelyne Souto Mendes (graduandos em Letras Português pela UEPB).'],
+ ['Tipo de texto','Artigo teórico / revisão bibliográfica exploratória.'],
+ ['Tema e objetivo','O artigo discute a construção da identidade cultural através da linguagem e propõe analisar como diferentes formas linguísticas representam uma mesma identidade.'],
+ ['Ideia principal (tese)','A língua, a cultura e a identidade encontram-se profundamente ligadas. Através da comunicação e do contexto social, os indivíduos manifestam a sua pertença comunitária enquanto moldam o seu «eu» de forma contínua.'],
+ ['Ideias secundárias',['A língua funciona como um sistema semiótico-social e vivo que precede o indivíduo, organizando o mundo e as relações sociais.','As identidades no século XXI deixaram de ser fixas ou unificadas (sujeito iluminista/sociológico), passando a ser concebidas de forma fluida, móvel e fragmentada (sujeito pós-moderno).','A sociolinguística (Labov, Alkmim) demonstra que as variações linguísticas refletem estratificações sociais, como classe, etnia e género.','A Teoria Sociocultural de Vygotsky evidencia que a linguagem é fundamental tanto para o desenvolvimento cognitivo quanto para a mediação e construção do conhecimento social.','Há uma relação de profunda interdependência entre língua, cultura e identidade, servindo a palavra como fio condutor de todas as relações sociais e da transmissão intergeracional de saberes.']],
+ ['Metodologia','Pesquisa exploratória de cariz bibliográfico, fundamentada no diálogo entre pressupostos teóricos de autores das Ciências Sociais e da Linguística (Bakhtin, Chomsky, Bauman, Stuart Hall, Vygotsky, Labov e Castells).'],
+ ['Conceitos-chave',['Linguagem: conjunto de significados e ferramenta de interação social e mediação por meio do qual as identidades são construídas.','Cultura: campo dinâmico de lutas, negociações e valores partilhados que não é fixo nem isolado, encontrando-se interligado à língua.','Identidade cultural: processo dinâmico e contínuo de redefinição e pertencimento de um indivíduo ou grupo a uma herança e contexto partilhados.','Variação linguística: fenómeno em que as diferenças no uso da língua refletem fatores sociais, regionais e históricos de uma comunidade de fala.']],
+ ['Autores de referência','Mikhail Bakhtin, Zygmunt Bauman, Stuart Hall, Lev Vygotsky, William Labov e Manuel Castells.'],
+ ['Apreciação crítica','O artigo aborda claramente a união de conceitos numa perspetiva clássica e contemporânea da língua e cultura. Destaca-se pelo uso de esquemas visuais ilustrativos e pela defesa da interdependência dos conceitos. Por se tratar de uma revisão teórica, não apresenta dados empíricos no contexto prático da fala. Ainda assim, é uma boa rampa de lançamento para o tema.'],
+ ['Ligação ao portal','Fundamenta os verbetes «língua», «cultura» e «identidade» do Glossário e sustenta a base teórica do mapa conceptual. A perspetiva da identidade fluida foi aplicada na criação dos perfis linguísticos da página das Autoras.']
+];
+$('#ficha').innerHTML=F.map(([k,v])=>`<div><b>${esc(k)}</b><div>${Array.isArray(v)?'<ul>'+v.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>'+esc(v)+'</p>'}</div></div>`).join('');
+
+/* cornell */
+const C=[
+ ['Fundamento filosófico',['Aristóteles considera o Homem um «animal político» pela sua sociabilidade, civilidade e por possuir a palavra.','Poder da palavra: a linguagem exerce um poder de natureza política e ideológica sobre cada indivíduo (Aristóteles apud Chauí, 2006).']],
+ ['Cultura (definição)',['Eagleton (2005): conjunto de valores, costumes, crenças e práticas de um grupo específico.','Modo de vida regido pela língua.']],
+ ['A «tríplice aliança»',['Língua, cultura e identidade são conceitos intrinsecamente ligados: é através da língua que a cultura se transmite e se estabelecem relações de identificação.']],
+ ['Objetivo do artigo',['Refletir sobre a relação entre língua, cultura e identidade do ponto de vista filosófico (Chauí, Bakhtin, Eagleton) em correlação com os estudos culturais (Bauman, Hall, Castells, Silva).']],
+ ['Língua: origem e função social',['Meio para expressar pensamentos e sentimentos por diferentes formas: fala, escrita, etc.','Meio de interação e relação entre pares numa sociedade; «inseparável do homem» (Hjelmslev apud Chauí, 2006).','Papel construtivo: permite ao indivíduo influenciar e ser influenciado, construindo-se como ser social, político e ideológico.']],
+ ['A palavra e a experiência da linguagem',['A palavra é o «fenómeno ideológico por excelência» (Bakhtin, 1997).','A linguagem é a via de acesso ao mundo e ao pensamento (Chauí, 2006).','É a base da vida social: medeia relações nos campos político, educacional, familiar, económico e mediático.']],
+ ['Os 4 fatores da linguagem (Chauí, 2006)',['Físicos: aspetos anatómicos, fisiológicos, neurológicos e sensoriais.','Socioculturais: determinam as variações entre línguas e linguagens individuais.','Psicológicos: emoções, afetos, memória e inteligência que estimulam o desejo de comunicar.','Linguísticos: estrutura e funcionamento da linguagem (competência e performance).','Conclusão: a língua ultrapassa a visão reducionista de um mero conjunto de signos e regras.']],
+ ['Carácter dinâmico e despertar da consciência',['Língua como processo vivo, em contínua movência (Bakhtin, 1997).','Não se adquire pronta: o indivíduo mergulha na corrente comunicativa.','É na língua e por meio dela que a consciência desperta; é a porta de entrada para a cultura, as ideologias e as identidades.']],
+ ['Natureza do processo cultural',['Processo contínuo de conhecimentos e práticas resultantes de interações sociais, transmitido entre gerações pela linguagem.','O indivíduo é simultaneamente portador, disseminador e criador de cultura.','A cultura permite adaptar-se a diferentes ambientes sociais e geográficos.']],
+ ['Dimensão humana (Eagleton, 2005)',['Função reguladora: negociar «maneiras apropriadas de agir em contextos específicos».','Aquilo de que e para que vivemos: afeto, memória, parentesco, pertença comunitária, prazer intelectual e satisfação emocional.']],
+ ['Dinâmica coletiva e acumulativa',['Guarda experiências passadas e atualiza-se, gerando novos conhecimentos.','Surge de um processo coletivo de cooperação, criação e aprendizagem; transforma-se com a convivência social.','Função de inserção: ajuda o indivíduo a viver em sociedade e a adotar comportamentos aceites pelo grupo.']],
+ ['Crise de identidade e pós-modernidade',['Mudanças de classe, género, sexualidade, etnia e religião abalam quadros de referência estáveis.','Declínio do sujeito unificado (Hall, 2004): surge o sujeito descentrado, fragmentado e fluido.','Os processos de identificação tornam-se mais provisórios e problemáticos.']],
+ ['Identidade e identificação (Silva, 2000)',['Identidade: significado atribuído cultural e socialmente; instável, contraditória, inacabada e performativa.','Identificação: processo ativo de se reconhecer em origens, características ou ideais partilhados.','O sujeito assume provisoriamente uma posição ao identificar-se com uma ideia ou grupo num contexto.']],
+ ['A «narrativa do eu» (Hall, 2004)',['Uma identidade unificada ao longo da vida é uma fantasia confortável.','Os processos de identificação deslocam-se; o indivíduo projeta-se temporariamente em diferentes posições.']],
+ ['Matéria-prima da identidade (Castells, 2000)',['História, biologia, geografia, memória coletiva, religião e fantasias pessoais.','Materiais reorganizados por sujeitos e grupos segundo projetos culturais e visões de espaço e tempo.']],
+ ['Modernidade líquida (Bauman, 2005)',['Pertença e identidade não têm a solidez de uma rocha: são revogáveis e renegociadas.','Existência fatiada: episódios fragilmente conectados; uma teia móvel de identificações e desidentificações.']],
+ ['Interdependência dos três conceitos',['Não há cultura sem língua, e a identidade constrói-se através de ambas.','Vaivém (Chauí, 2006): realidade, pensamento e linguagem são inseparáveis.','A língua é manifestação da cultura e veículo da sua transmissão.']],
+ ['Culturas nacionais e discurso (Hall, 2004)',['A cultura é discurso: símbolos e representações que organizam ações e a autoimagem social.','Narrativas, memórias e imagens de um país produzem os sentidos com que os sujeitos se identificam.']],
+ ['A cultura sobre fronteiras (Bakhtin, 1998)',['A cultura não tem um «território interior» fechado: vive sobre fronteiras.','Recusa do essencialismo: está em constante transformação com os sujeitos sociais.']],
+ ['A palavra como trama social (Bakhtin)',['«Não há enunciados neutros.»','A palavra penetra todas as esferas e é o indicador mais sensível das transformações sociais.']],
+ ['Síntese',['A língua insere o indivíduo numa sociedade e na sua cultura; ao vivê-la, a identidade constrói-se continuamente.','O ser humano tem uma necessidade profunda de comunicar e partilhar visões do mundo, sentimentos e saberes.','Identidade, língua e cultura são fluidas e abertas ao novo; é na sua interligação que o indivíduo se constitui como sujeito.']]
+];
+$('#cornell').innerHTML=C.map(([k,v])=>`<div class="linha"><div class="pista">${esc(k)}</div><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* mapa da lusofonia */
+const P=[
+ {id:'brasil',n:'Brasil',c:'América',cap:'Brasília',t:[['O português do Brasil está no repertório das duas autoras: pela família materna de Alejandra e pelas novelas da Globo, no caso de Maria Inês.','autoras'],['O Carnaval é o exemplo do verbete Cultura.','glossario'],['«Na roça é diferente» mostra duas variedades do português brasileiro: a da cidade e a do campo.','recensao']]},
+ {id:'portugal',n:'Portugal',c:'Europa',cap:'Lisboa',t:[['O Fado é o exemplo do verbete Cultura.','glossario'],['O cante alentejano encontra o semba angolano no exemplo de Interculturalismo.','glossario'],['A área metropolitana de Lisboa ilustra o Multiculturalismo.','glossario']]},
+ {id:'angola',n:'Angola',c:'África',cap:'Luanda',t:[['Um angolano que vive em Portugal desenvolve uma identidade fluida: exemplo do verbete Identidade.','glossario'],['O semba é o exemplo do verbete Interculturalismo.','glossario'],['Luanda ilustra o Multiculturalismo.','glossario']]},
+ {id:'mocambique',n:'Moçambique',c:'África',cap:'Maputo',t:[['Os sinais de trânsito em Maputo são o exemplo de comunicação não verbal no verbete Linguagem.','glossario']]},
+ {id:'cabo-verde',n:'Cabo Verde',c:'África',cap:'Praia',t:[['Aparece no verbete Lusofonia como exemplo de cooperação cultural, literária e científica na CPLP.','glossario']]},
+ {id:'guine-bissau',n:'Guiné-Bissau',c:'África',cap:'Bissau',t:[]},
+ {id:'sao-tome',n:'São Tomé e Príncipe',c:'África',cap:'São Tomé',t:[]},
+ {id:'guine-equatorial',n:'Guiné Equatorial',c:'África',cap:'Malabo',t:[]},
+ {id:'timor',n:'Timor-Leste',c:'Ásia',cap:'Díli',t:[['Aparece no verbete Lusofonia como exemplo de cooperação na CPLP.','glossario']]}
+];
+const conts=['Europa','América','África','Ásia'];
+let sel='portugal';
+const drawP=()=>{
+ $('#contin').innerHTML=conts.map(c=>`<div class="cont"><h3>${c}</h3><div class="paises">${P.filter(p=>p.c===c).map(p=>`<button type="button" data-p="${p.id}" class="${p.t.length?'ligado':''}${p.id===sel?' on':''}" aria-pressed="${p.id===sel}">${esc(p.n)}</button>`).join('')}</div></div>`).join('');
+ const p=P.find(x=>x.id===sel);
+ $('#painel-p').innerHTML=`<h3>${esc(p.n)}</h3><p class="cap">${esc(p.c)} · capital: ${esc(p.cap)} · membro da CPLP</p>`+(p.t.length?`<ul>${p.t.map(([t,l])=>`<li>${esc(t)} <a href="#${l}">Ver →</a></li>`).join('')}</ul>`:`<p>Ainda não tratámos este país nos nossos trabalhos. Fica como próxima paragem da rota.</p>`);
+};
+$('#contin').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;sel=b.dataset.p;drawP();});
+drawP();
+const LIG=[['Angola','Portugal','Semba e cante alentejano num projeto musical comum: interculturalismo.'],['Brasil','Portugal','Novelas e família: o português do Brasil no repertório de duas falantes portuguesas.'],['Angola','Portugal','Viver entre dois contextos constrói uma identidade fluida.'],['Cabo Verde','Timor-Leste','Cooperação cultural, literária e científica no âmbito da CPLP.']];
+$('#lig').innerHTML=LIG.map(([a,b,t])=>`<div><b>${a}</b><i class="fio" aria-hidden="true"></i><b>${b}</b><span>${t}</span></div>`).join('');
+
+/* rotas */
+const SUB=['glossario','mapa-conceptual','ficha-leitura','cornell'];
+const VIEWS=['inicio','autoras','blog','recensao','parafrase','multimedia','recursos','mapa'];
+const route=()=>{let h=location.hash.slice(1)||'inicio';let v=h,s=null;
+ if(SUB.includes(h)){v='recursos';s=h}else if(!VIEWS.includes(h)){v='inicio'}
+ if(v==='recursos'&&!s)s='glossario';
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ const navv=(v==='recensao'||v==='parafrase')?'blog':v;
+ document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.v===navv;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(s){document.querySelectorAll('.sub-v').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===s));}
+ window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
